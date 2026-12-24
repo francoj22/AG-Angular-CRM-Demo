@@ -1,0 +1,41 @@
+<div class="layout">
+  <aside class="sidebar" [class.collapsed]="isCollapsed()">
+    <div class="sidebar-header">
+      @if (!isCollapsed()) {
+        <span class="brand">MyApp</span>
+      }
+      <button class="toggle-btn" (click)="toggleSidebar()" aria-label="Toggle Menu">
+        ☰
+      </button>
+    </div>
+
+    <nav class="nav-list">
+      @for (item of navItems; track item.route) {
+        <a
+          class="nav-item"
+          [routerLink]="item.route"
+          routerLinkActive="active"
+          [routerLinkActiveOptions]="{ exact: true }"
+        >
+
+          <svg [lucideIcon]="item.icon"></svg>
+          @if (!isCollapsed()) {
+            <span class="label">{{ item.label }}</span>
+          }
+        </a>
+      }
+    </nav>
+  </aside>
+
+  <main class="content">
+    <router-outlet />
+    <ag-charts
+        [options]="options"
+    ></ag-charts>
+    <ag-charts
+        [options]="pieChartGraph"
+    ></ag-charts>
+
+
+  </main>
+</div>
